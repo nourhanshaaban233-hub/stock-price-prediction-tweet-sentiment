@@ -1,4 +1,4 @@
-# 📈 Stock Price Prediction from Tweet Sentiment
+﻿# 📈 Stock Price Prediction from Tweet Sentiment
 
 Can what people tweet about a company help predict its share price? This project builds a full NLP pipeline over stock tweets, scores their sentiment, and feeds it, together with technical indicators, into regression and **GAN** models that forecast prices for Tesla and Amazon.
 
@@ -85,8 +85,8 @@ flowchart LR
 ## How to run
 
 ```bash
-git clone https://github.com/nourhanshaaban233-hub/stock-sentiment-prediction.git
-cd stock-sentiment-prediction
+git clone https://github.com/nourhanshaaban233-hub/stock-price-prediction-tweet-sentiment.git
+cd stock-price-prediction-tweet-sentiment
 pip install -r requirements.txt
 python -m nltk.downloader punkt stopwords wordnet vader_lexicon averaged_perceptron_tagger
 jupyter lab notebooks/
