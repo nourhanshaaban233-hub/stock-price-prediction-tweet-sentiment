@@ -9,7 +9,7 @@ Can what people tweet about a company help predict its share price? This project
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Regression%20%7C%20Clustering-F7931E?logo=scikitlearn&logoColor=white)
 
 <p align="center">
-  <img src="assets/01_tweet_nlp_and_gan_price_prediction_c168.png" width="80%" alt="TSLA closing price over time">
+  <img src="assets/tsla-closing-price.png" width="80%" alt="TSLA closing price over time">
 </p>
 
 ---
@@ -62,18 +62,18 @@ flowchart LR
 | GAN price forecaster (Tesla) | RMSE (USD) | 13.50 |
 
 <p align="center">
-  <img src="assets/01_tweet_nlp_and_gan_price_prediction_c174.png" width="85%" alt="Technical indicators: moving averages, MACD and Bollinger bands">
+  <img src="assets/technical-indicators.png" width="85%" alt="Technical indicators: moving averages, MACD and Bollinger bands">
 </p>
 <p align="center"><sub>Technical indicators used as model features</sub></p>
 
 <p align="center">
-  <img src="assets/01_tweet_nlp_and_gan_price_prediction_c107.png" width="48%" alt="Bigram word cloud of stock tweets">
-  <img src="assets/01_tweet_nlp_and_gan_price_prediction_c127.png" width="40%" alt="PCA and K-Means clusters of tweets">
+  <img src="assets/tweet-word-cloud.png" width="48%" alt="Most frequent words in stock tweets">
+  <img src="assets/tweet-clusters-pca-kmeans.png" width="40%" alt="PCA and K-Means clusters of tweets">
 </p>
-<p align="center"><sub>Most frequent bigrams · tweet clusters after PCA + K-Means</sub></p>
+<p align="center"><sub>Most frequent words · tweet clusters after PCA + K-Means</sub></p>
 
 <p align="center">
-  <img src="assets/02_sentiment_classifier_and_price_regression_c068.png" width="70%" alt="Actual vs predicted price">
+  <img src="assets/actual-vs-predicted-close.png" width="70%" alt="Actual vs predicted price">
 </p>
 <p align="center"><sub>Actual vs predicted closing price from the regression model</sub></p>
 
