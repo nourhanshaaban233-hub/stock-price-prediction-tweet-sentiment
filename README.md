@@ -51,6 +51,7 @@ flowchart LR
 | `02_sentiment_classifier_and_price_regression` | VADER + TextBlob labelling, a trained sentiment classifier ready for an API, and a regression model for Amazon prices |
 | `03_dashboard_charts` | Price vs sentiment visuals for a dashboard |
 | `04_regression_model_evaluation` | Reloads the saved model and evaluates it |
+| `api/sentiment_api.py` | Inference helper: cleans a new tweet with the same steps, then scores it with VADER and the saved classifier (`sentiment_classfication_model.joblib`) |
 
 ## Results
 
