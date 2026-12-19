@@ -1,0 +1,17 @@
+pandas
+numpy
+matplotlib
+seaborn
+nltk
+spacy
+textblob
+emoji
+wordcloud
+scikit-learn
+scikit-fuzzy
+scipy
+statsmodels
+tensorflow
+joblib
+tqdm
+jupyterlab
