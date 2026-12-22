@@ -1,20 +1,46 @@
-﻿# 📈 Stock Price Prediction from Tweet Sentiment
+# 📈 Can Tweets Predict a Share Price?
 
-Can what people tweet about a company help predict its share price? This project builds a full NLP pipeline over stock tweets, scores their sentiment, and feeds it, together with technical indicators, into regression and **GAN** models that forecast prices for Tesla and Amazon.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="Tested on 80,793 tweets and one year of Amazon prices. Average miss for Amazon's next-day price: 3.35 dollars for the model with tweets, 3.18 dollars for simply guessing the same price as today. 82% of tweet moods matched. No gain over a simple price guess.">
+</picture>
 
-![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK%20%7C%20spaCy-NLP-154F5B)
-![VADER](https://img.shields.io/badge/VADER%20%7C%20TextBlob-Sentiment-0A7D70)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-GAN-FF6F00?logo=tensorflow&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-Regression%20%7C%20Clustering-F7931E?logo=scikitlearn&logoColor=white)
+People tweet about companies all day. This project reads those tweets, scores their mood, and tests whether that helps predict the next day's share price.
 
-<p align="center">
-  <img src="assets/tsla-closing-price.png" width="80%" alt="TSLA closing price over time">
-</p>
+- **Problem:** Tweets are messy text, and it is easy to believe they predict prices without testing it.
+- **Approach:** Cleaned 80,793 tweets, scored their mood, trained a model to recognise it, then added the daily mood to a price model for Amazon.
+- **Result:** The mood model gives the same label as VADER, a well-known mood scoring tool, for 82% of 16,159 test tweets. The price model misses by $3.35 on average. Guessing "same price as today" misses by $3.18, so **the tweets did not improve the forecast**.
+
+**[Open the main notebook](notebooks/02_sentiment_classifier_and_price_regression.ipynb)** · **[See the price test](compare_with_simple_guess.py)** · [Run it yourself](#how-to-run)
+
+*Python, NLTK, spaCy, scikit-learn, TensorFlow · Tweets and prices from September 2021 to September 2022*
 
 ---
 
-## Pipeline
+## Results in detail
+
+**Recognising the mood of a tweet** (16,159 test tweets, labels made by VADER)
+
+| Model | Accuracy |
+|---|---|
+| **SVM** | **0.82** |
+| Random Forest | 0.82 |
+| Logistic Regression | 0.76 |
+| Gradient Boosting | 0.67 |
+
+The labels come from a tool, not from people. So 82% means "agrees with VADER", not "agrees with a human reader".
+
+**Predicting Amazon's next closing price** (average miss, in dollars)
+
+| Method | Random test days<br>(as in the notebook) | Last 47 days only<br>(closer to real use) |
+|---|---|---|
+| Price model with tweets | 3.35 | 2.84 |
+| Same model without tweets | 3.39 | 2.83 |
+| **Simple guess: same price as today** | **3.18** | **2.77** |
+
+The simple guess wins in both tests. Run `compare_with_simple_guess.py` to get these numbers again. The notebooks also try a GAN on Tesla prices (RMSE 13.50 USD). It was not compared with a simple guess, so that number says little by itself.
+
+## How it works
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
@@ -67,34 +93,24 @@ flowchart LR
 
 📖 **Dedicated READMEs:** [Notebook guide](notebooks/README.md) · [Sentiment API](api/README.md)
 
-## Results
-
-| Model | Metric | Result |
-|---|---|---|
-| Sentiment classifier (best of several) | Accuracy on 16,159 test tweets | **0.82** |
-| Price regression with sentiment + indicators (Amazon) | RMSE / MAE (USD) | **4.80 / 3.35** |
-| GAN price forecaster (Tesla) | RMSE (USD) | 13.50 |
+## A look at the data
 
 <p align="center">
-  <img src="assets/technical-indicators.png" width="85%" alt="Technical indicators: moving averages, MACD and Bollinger bands">
+  <img src="assets/technical-indicators.png" width="85%" alt="Amazon closing price with its 7-day and 20-day moving averages">
 </p>
-<p align="center"><sub>Technical indicators used as model features</sub></p>
+<p align="center"><sub>Closing price and moving averages, used as inputs for the price model</sub></p>
 
 <p align="center">
   <img src="assets/tweet-word-cloud.png" width="48%" alt="Most frequent words in stock tweets">
-  <img src="assets/tweet-clusters-pca-kmeans.png" width="40%" alt="PCA and K-Means clusters of tweets">
+  <img src="assets/tweet-clusters-pca-kmeans.png" width="40%" alt="Tweets grouped by similar wording">
 </p>
-<p align="center"><sub>Most frequent words · tweet clusters after PCA + K-Means</sub></p>
+<p align="center"><sub>Most frequent words · tweets grouped by similar wording</sub></p>
 
-<p align="center">
-  <img src="assets/actual-vs-predicted-close.png" width="70%" alt="Actual vs predicted price">
-</p>
-<p align="center"><sub>Actual vs predicted closing price from the regression model</sub></p>
+## What I learned
 
-## Key findings
-
-- Raw price history alone gives weak forecasts. **Adding technical indicators and tweet sentiment makes the price signal much easier to learn.**
-- The approach suits heavily discussed tickers such as Tesla. For less popular stocks, the tweet volume is too low for sentiment to add much.
+- A chart where the predicted line follows the real line can still hide a useless model. A share price barely moves in one day, so "same as today" is already very close.
+- Always compare a forecast with the simplest possible guess before trusting it.
+- Next step: predict the *change* in price, and test only on days after the training period.
 
 ## How to run
 
@@ -110,4 +126,4 @@ Data: [Stock Tweets for Sentiment Analysis and Prediction](https://www.kaggle.co
 
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)

@@ -2,9 +2,7 @@
 
 How the four notebooks fit together, from raw tweets to a price forecast and a dashboard.
 
-![NLP](https://img.shields.io/badge/NLP-NLTK%20%7C%20spaCy-154F5B)
-![Sentiment](https://img.shields.io/badge/Sentiment-VADER%20%7C%20TextBlob-0A7D70)
-![Models](https://img.shields.io/badge/Models-Regression%20%7C%20GAN-FF6F00)
+*Python, NLTK, spaCy, VADER, scikit-learn, TensorFlow*
 
 ---
 
@@ -83,7 +81,7 @@ Bar, card, line and scatter visuals of price against sentiment, ready to rebuild
 
 ## 04 · Regression model evaluation
 
-Reloads the saved regression model and scores it on `predictData.csv`, confirming the same **RMSE 4.80 / MAE 3.35**, so the saved model can be trusted.
+Reloads the saved regression model and scores it on `predictData.csv`, confirming the same **RMSE 4.80 / MAE 3.35**. Guessing "same price as today" gives 4.75 / 3.18, so this model does not beat a simple guess: see [`compare_with_simple_guess.py`](../compare_with_simple_guess.py).
 
 ---
 

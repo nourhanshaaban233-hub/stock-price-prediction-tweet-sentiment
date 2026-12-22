@@ -2,9 +2,7 @@
 
 **Type any tweet and get its sentiment from two models side by side:** the VADER lexicon and the trained classifier from notebook 02. The tweet is cleaned exactly as the training data was, so the model sees what it learned from.
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-VADER-154F5B)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-joblib%20model-F7931E?logo=scikitlearn&logoColor=white)
+*Python, NLTK, scikit-learn*
 
 ---
 
