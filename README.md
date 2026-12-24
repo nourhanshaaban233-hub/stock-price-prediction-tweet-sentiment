@@ -1,9 +1,11 @@
 # 📈 Can Tweets Predict a Share Price?
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="Tested on 80,793 tweets and one year of Amazon prices. Average miss for Amazon's next-day price: 3.35 dollars for the model with tweets, 3.18 dollars for simply guessing the same price as today. 82% of tweet moods matched. No gain over a simple price guess.">
+  <img src="assets/overview-light.svg" width="480" alt="Tested on 80,793 tweets and one year of Amazon prices. Average miss for Amazon's next-day price: 3.35 dollars for the model with tweets, 3.18 dollars for simply guessing the same price as today. 82% of tweet moods matched. No gain over a simple price guess.">
 </picture>
+</p>
 
 People tweet about companies all day. This project reads those tweets, scores their mood, and tests whether that helps predict the next day's share price.
 
